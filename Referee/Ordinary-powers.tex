@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,left=25mm,right=25mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+pdftitle={The symmetric border rank of ordinary powers of quadrics}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Ap}{\operatorname{Ap}}
+\newcommand{\br}{\underline{\mathrm R}_{\mathrm{sym}}}
+\newcommand{\hd}[1]{\par\addvspace{7pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\lead}[1]{\par\addvspace{3pt}\textbf{#1}\enspace}
+\newcommand{\refpaper}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1}#2}
+\begin{document}
+{\LARGE\bfseries The symmetric border rank of ordinary\\[3pt] powers of quadrics\par}
+\medskip
+\textit{Private draft for mathematical review.}\quad 12 December 2026
+
+\lead{Theorem.}
+Let \(Q\) be a nonsingular quadratic form in \(d\) variables over \(\C\), and let \(m\ge1\).
+Then
+\[
+             \br(Q^m)=\binom{d+m-1}{m}.
+\]
+For \(d\ge2\) the local apolar scheme of Kapustka, Kapustka and Ranestad used below is smoothable in its affine chart.
+
+Here \(\br(F)\) is the least \(r\) for which \(F\) is a limit of forms \(\sum_{i=1}^r a_i\ell_i^{\deg F}\), with \(a_i\in\C\) and \(\ell_i\) linear. We construct an ordinary coefficientwise limit. A smoothing means a finite flat family with the given scheme as special fiber and distinct points as general fiber.
+
+\lead{What is known.}
+Kapustka, Kapustka and Ranestad [1, Prop.~1.1 and \S2] gave this scheme, including the factorial correction, its length and the equality of cactus rank with the middle catalecticant rank. Cactus rank permits arbitrary finite apolar schemes. The step proved here is an embedded smoothing of that particular scheme. Flavi [2, Thm.~4.5] proved the ordinary ternary result. Flavi, Jelisiejew and Micha\l ek [3, Thm.~1.8 and Ex.~1.9] give the corresponding result for \emph{twisted} powers, dividing the coefficients of \(u^b\) by \(b!\) in the coordinates below. For \(d\le4\) smoothability here also follows from the Gorenstein case of [4, Cor.~2.4]. We rederive the length and both rank inequalities directly. The proof uses no implication from cactus rank to border rank.
+
+\hd{1.\quad The corrected affine functional}
+The one-variable case is immediate. For \(d\ge2\), put \(n=d-2\). A linear change gives
+\[
+ Q=uv+h(x),\qquad h(x)=\tfrac12\sum_{a=1}^n x_a^2 .
+\]
+Let \(S_n=\C[X_1,\ldots,X_n,B]\) act by differentiation in \(x_1,\ldots,x_n,v\).
+Assign weights \(1\) to the \(X_a\) and \(2\) to \(B\). For \(r\ge0\), write
+\[
+ L_{n,r}(P)=\E[P_{[2r]}(X,B)],\quad
+ I_{n,r}=\{P:L_{n,r}(PT)=0\text{ for every }T\in S_n\},\quad
+ A_{n,r}=S_n/I_{n,r}.
+\]
+The brackets select weighted degree. In expectations \(X_a\) are independent standard real Gaussians and \(B\) is an independent exponential of mean one. The ideal is homogeneous for these weights and contains all weights above \(2r\). The quotient is local at the origin. Complementary weights pair perfectly by the definition of \(I_{n,r}\).
+
+In these coordinates the affine inverse system in [1, \S2] satisfies
+\[
+ g_r(x,v)=\sum_{b=0}^r\frac{r!}{(r-b)!}\,h(x)^{r-b}v^b,\qquad
+ (P(\partial)g_r)(0)=r!\,L_{n,r}(P).                                      \tag{1}
+\]
+Indeed \(\E B^b=b!\), the odd Gaussian moments vanish, and \(\E X_a^{2k}=(2k)!/(2^k k!)\). Testing (1) on \(PT\) for every \(T\) identifies \(I_{n,r}=\Ann(g_r)\), the ideal of operators killing \(g_r\) as a polynomial. Plain substitution \(u=1\) would omit the extra \(b!\).
+
+For a homogeneous operator \(D(U,B,X)\) of degree \(2m\), with \(U=\partial_u\), monomial comparison gives
+\[
+           (D(\partial) Q^m)(0)=m!\, L_{n,m}\big(D(1,B,X)\big).
+\]
+Thus the homogenized ideal is apolar to \(Q^m\). Indeed, multiply each homogeneous relation by any operator of complementary degree and apply this identity. Operators of degree above \(2m\) vanish automatically.
+
+\newpage
+\hd{2.\quad Splitting off one Gaussian coordinate}
+Fix \(n,r\ge0\). Write \(S=S_n\), \(V=A_{n+1,r}\), and call the new coordinate \(Z\).
+Use \(L'_r=L_{n+1,r}\) on \(S[Z]\). We show that as a graded \(S\)-module,
+\[
+ V=\bigoplus_{j=0}^r V_j,\qquad V_j\cong A_{n,r-j}
+       \quad\text{with its generator in weight }j.                         \tag{2}
+\]
+The summands need not be ideals of \(V\). The single coordinate \(Z\) couples them. This distinction will matter when we deform its multiplication operator in \S3.
+
+\lead{Radial variables.}
+Set \(R=\sum_{a=1}^n X_a^2+2B\) using only old coordinates. Write \(2B\) as the sum of two further independent Gaussian squares. In polar coordinates the joint Gaussian density factors into a radial density and uniform angular measure. Thus \(R>0\) almost surely, and
+\[
+            (X/\sqrt R,B/R)\ \text{ is independent of }\ (R,Z).
+\]
+This includes \(n=0\), when \(B/R=1/2\). The new \(Z\) is an independent standard Gaussian.
+
+On real polynomials of degree at most \(r\), use the inner product
+\[
+    \langle f,g\rangle=\E\!\left[R^r f(Z/\sqrt R)g(Z/\sqrt R)\right].
+\]
+All moments required exist. A term of order \(a\le 2r\) has absolute moment
+\(\E[R^{r-a/2}]\E[|Z|^a]\). The inner product is positive definite since the ratio has full support. Orthogonalize \(1,t,\ldots,t^r\) to obtain monic \(p_j(t)\). Symmetry gives parity \(j\), hence
+\[
+             e_j=R^{j/2}p_j(Z/\sqrt R)
+\]
+is a polynomial of weight \(j\), monic in \(Z\). Write \(V_j\) for the image of \(S e_j\).
+
+\lead{Pairing.}
+For every \(a,b\in S\),
+\[
+ L'_r(ab e_i e_j)=
+ \begin{cases}
+  0 & i\ne j,\\[2pt]
+  \displaystyle\frac{\langle p_j,p_j\rangle}{\E[R^{r-j}]}\,
+                         L_{n,r-j}(ab) & i=j .
+ \end{cases}                                                             \tag{3}
+\]
+Only the weight \(2r-i-j\) part \(f\) of \(ab\) contributes. Factor it as
+\(R^{(2r-i-j)/2}f(X/\sqrt R,B/R)\). Independence factors the expectation into the angular mean times \(\langle p_i,p_j\rangle\). For \(i=j\), the old functional is the same angular mean times \(\E[R^{r-j}]\).
+
+\lead{Spanning precedes the kernel calculation.}
+Monicity gives spanning by the \(V_j\) through weight \(r\). Write \(V_{[k]}\) for the weight-\(k\) piece. For \(r<k\le2r\), multiplication by \(R^{k-r}\) maps \(V_{[2r-k]}\) isomorphically onto \(V_{[k]}\). Indeed, for every nonzero real homogeneous representative \(f\) of weight \(2r-k\),
+\[
+                 L'_r(R^{k-r} f^2)=\E[R^{k-r} f^2]>0 .
+\]
+The law has support with nonempty interior. This proves injectivity over the reals and then over \(\C\), and perfect pairing gives equal dimensions. Since \(R\in S\), the \(V_j\) span all of \(V\).
+
+If \(a\in I_{n,r-j}\), then (3) makes \(a e_j\) orthogonal to every summand. Spanning and the perfect pairing on \(V\) force \(a e_j=0\). Conversely, if \(a e_j=0\), testing against all \(b e_j\) in (3) gives \(a\in I_{n,r-j}\). This identifies the annihilator exactly. The induced pairing on each \(V_j\) is nondegenerate. Mutual orthogonality then makes the sum direct, proving (2).
+
+\newpage
+\hd{3.\quad An embedded deformation and its fibers}
+For \(n=0\) the algebra is \(\C[B]/(B^{r+1})\). Thus (2) gives
+\[
+ \dim A_{0,r}=r+1,\qquad
+ \dim A_{n+1,r}=\sum_{j=0}^r\dim A_{n,r-j},\qquad
+ \dim A_{n,r}=\binom{n+r+1}{r}.                                           \tag{4}
+\]
+We next split the local scheme into smaller schemes in the \emph{same} affine space.
+
+\lead{Flatness.}
+On \(V\) denote multiplication by a coordinate \(Y\) by \(M_Y\), and the unit by \(\mathbf1\). Choose distinct real \(c_0,\ldots,c_r\). Define
+\[
+    D|_{V_j}=c_j\,\mathrm{id},\qquad U_t=M_Z+tD.
+\]
+Each \(V_j\) is a graded \(S\)-submodule, so \(D\) preserves weights and commutes with all old multiplications. The tuple \((M_{\rm old},U_t)\) commutes, even though \(D\) need not commute with \(M_Z\). The map
+\[
+   S[Z,t]\longrightarrow V[t],\qquad
+   f\longmapsto f(M_{\rm old},U_t,t)\mathbf1
+                                                                            \tag{5}
+\]
+has an ideal as kernel, since multiplying a polynomial relation by a coordinate just applies the corresponding operator to zero. Choose homogeneous polynomial representatives of a homogeneous basis of \(V\). Their images in (5) are the same basis vectors plus terms of strictly smaller weight, since every use of \(tD\) replaces an increase by one with an increase by zero. The transition determinant is one in \(\C[t]\). The quotient by the kernel is therefore free, its special fiber is \(V\), and the resulting closed family in \(\A^{n+2}\) is finite flat over \(\A^1\). Freeness also ensures that (5) specializes to the orbit quotient at each \(t\).
+
+\lead{Generalized eigenspaces.}
+Fix \(t\ne0\). Use the decreasing filtration \(F^a V=\bigoplus_{k\ge a}V_{[k]}\).
+On its associated graded, \(U_t\) acts by \(tD\), because \(M_Z\) raises weight. Thus the characteristic polynomial of \(U_t\) is
+\[
+                   \prod_{j=0}^r(\lambda-tc_j)^{\dim V_j}.
+\]
+Let \(P_j\) be the polynomial spectral projector onto the generalized \(tc_j\)-eigenspace \(E_j\), obtained by the Chinese remainder theorem for these coprime factors. Its associated graded map is the projection onto \(V_j\). In particular \(P_j|_{V_j}\) is injective by the lowest nonzero weight, and dimensions give surjectivity onto \(E_j\). It commutes with \(S\). Hence \(E_j\cong S/I_{n,r-j}\) as an \(S\)-module.
+
+\lead{Graphs as algebras.}
+The algebra of the tuple is identified with its unit orbit by (5). Indeed, an operator in this commutative algebra that kills \(\mathbf1\) kills every vector in the orbit, and hence vanishes. The projectors are orthogonal idempotents in this algebra, so the fiber algebra is the product of the factors with units \(u_j=P_j\mathbf1\). On \(E_j\), \(U_t\) is an \(S\)-linear endomorphism of the regular module \(S/I_{n,r-j}\). Such a map is multiplication by the image of \(1\), hence is represented by some \(h_j\in S\). Therefore
+\[
+   E_j=S[U_t]u_j=Su_j,\qquad \Ann_S(u_j)=I_{n,r-j}.
+\]
+The second identity follows because a generator has the annihilator of the entire module. In particular
+\[
+ f(M_{\rm old},U_t)u_j=0\quad\Longleftrightarrow\quad
+                         f(\,\cdot\,, h_j)\in I_{n,r-j}.
+\]
+The embedded factor has ideal \((I_{n,r-j},Z-h_j)\). Its support has \(Z=tc_j\), so the graphs are disjoint. These factors may still be nonreduced.
+
+\newpage
+\hd{4.\quad A single smoothing parameter}
+We prove inductively that the coordinate multiplication matrices deform polynomially, on the fixed vector space with its fixed unit, to a commuting tuple having distinct joint eigenpoints and cyclic unit for general parameter. For \(n=0\) use the companion action of \(B\) modulo
+\(\prod_{a=0}^r(B-sa)\), in the monomial basis. This includes \(r=0\).
+
+Use the graphs of \S3 just at \(t=1\). On each \(E_j\) transport the inductive smoothing via \(a\mapsto au_j\). Evaluate the fixed polynomial \(h_j\) on the smoothed old coordinates to supply \(Z\). Taking the direct sum gives polynomial matrices \(T_Y(s)\) on \(V\), with
+\[
+ T_Y(0)=M_Y\quad(Y\ne Z),\qquad T_Z(0)=M_Z+D .
+\]
+Within a factor the points are generically distinct by induction. Across factors their \(Z\)-spectra are disjoint for small \(s\), since at zero they are singletons at distinct \(c_j\). The direct sum unit is \(\sum_j u_j=\mathbf1\).
+
+Let \(H(t)|_{V_{[k]}}=t^k\,\mathrm{id}\), put \(N=2r+1\), and for each coordinate \(Y\) of weight \(w_Y\) set
+\[
+              C_Y(t)=t^{w_Y} H(t)^{-1}T_Y(t^N)H(t).                       \tag{6}
+\]
+Every term from \(T_Y(s)-T_Y(0)\) has exponent at least \(N+w_Y-2r>0\). The constant matrices transform into \(M_Y\) for the old coordinates and \(M_Z+tD\) for \(Z\). Thus (6) is polynomial and specializes to the original tuple. Commutation extends across zero. For small nonzero \(t\), conjugation and invertible coordinate scaling preserve distinct joint points. A fixed orbit basis minor is nonzero at zero, so on its principal open neighborhood the orbit quotient is free as in (5). The distinct-point condition holds on a nonempty Zariski open set as well. Choose a linear combination separating the points at one good parameter. Its characteristic discriminant is then a nonzero polynomial. This proves embedded smoothability.
+
+\hd{5.\quad The ordinary homogeneous power}
+Use \(r=m,\ n=d-2\) and the smoothing just obtained. The monomial identity
+\[
+ \frac{m!}{(2m)!}L_{n,m}\!\left[(u+vB+x\cdot X)^{2m}\right]=(uv+h(x))^m     \tag{7}
+\]
+follows directly. Weight \(2m\) forces equal \(u,v\) exponents \(b\). The coefficient of \(u^bv^bx^{2a}\), \(|a|=m-b\), is \(m!/(b!\,2^{|a|}a!)\), with \(a!=\prod a_i!\).
+With \(L_{n,m}\) fixed on the special vector space, form
+\[
+   \frac{m!}{(2m)!} L_{n,m}\!\left(
+      \big(uI+v C_B(t)+\textstyle\sum_i x_i C_{X_i}(t)\big)^{2m}\mathbf1\right).
+\]
+This polynomial in \(t\) specializes to (7). On a reduced fiber the functional is a weighted sum of evaluations. Thus (4) gives a limit of \(\binom{d+m-1}{m}\) powers.
+
+For the reverse inequality change \(Q\) over \(\C\) to \(\sum z_i^2/2\). Its \(m\)-th power pairs degree-\(m\) operators \(P,T\) by \(m!\E[P(G)T(G)]\) for a standard Gaussian \(G\). This is positive definite on the real space and thus nonsingular over \(\C\). A power of one linear form has pairing rank at most one. Vanishing of minors persists in a limit. This gives the claimed border rank. No assertion of exact Waring rank or numerical stability is made. \hfill\(\square\)
+
+\par\smallskip\small\setlength{\parskip}{2pt}\raggedright
+[1] G. Kapustka, M. Kapustka and K. Ranestad, \emph{Variety of apolar schemes to powers of quadrics}, \refpaper{2409.13352v1}{.}
+
+[2] C. Flavi, \emph{Border rank of powers of ternary quadratic forms}, \refpaper{2208.07921v2}{.}
+
+[3] C. Flavi, J. Jelisiejew and M. Micha\l ek, \emph{Symmetric Powers: Structure, Smoothability, and Applications}, \refpaper{2408.02754v2}{.}
+
+[4] G. Casnati and R. Notari, \emph{On the Gorenstein locus of some punctual Hilbert schemes}, \refpaper{0803.1135v2}{.}
+\end{document}

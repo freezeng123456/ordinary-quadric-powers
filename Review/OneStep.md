@@ -1,0 +1,20 @@
+# One coordinate at a time
+
+**Claim.** For every nonsingular complex quadratic \(q\) in \(d\) variables and \(m\ge1\), the homogeneous apolar algebra of \(q^m\) is smoothable and the complex symmetric border rank of \(q^m\) is \(\binom{d+m-1}m\).
+
+The local scheme for the second claim and its length are due to [Kapustka, Kapustka and Ranestad, Proposition 1.1 and §2](https://arxiv.org/pdf/2409.13352#page=5). The step to check is its smoothing. Here both claims use the same construction. See the [source comparison](Prior.md), [independent audit of the earlier proof](Skeptic.md) and [extension](Transfer.md).
+
+**Two starting algebras.** Take \(n\) independent standard Gaussian variables \(X\). Optionally include an independent exponential \(B\) of mean one. Give them weights one and two, respectively. Use the functional \(L_m(P)=\mathbb E P_{2m}(X,B)\) where the subscript selects one weight. Quotient by the radical of \(L_m(PQ)\). Without \(B\) this is the apolar algebra of a quadratic power by Gaussian moments. Start with just \(X_1\) in this case, or just \(B\) when present. Both quotients are truncated polynomial rings, limits of distinct real points.
+
+**Add a standard Gaussian \(Z\).** In the old polynomial ring \(S\) put \(R=\sum X_i^2+2B\), omitting the last term if absent. The normalized coordinates \(X/\sqrt R,B/R\) are independent of \(R,Z\). Indeed \(2B\) can be realized as the squared radius of two additional Gaussian coordinates. Let \(p_j\) be the monic orthogonal polynomials through degree \(m\) for \(h\mapsto\mathbb E[R^m h(Z/\sqrt R)]\). The moments through \(2m\) exist and the law has full support. By parity \(e_j=R^{j/2}p_j(Z/\sqrt R)\) is a polynomial.
+
+The blocks \(S e_j\) are mutually orthogonal in the new quotient. For a test in \(S\) of weight \(2m-i-j\), its product with \(e_i e_j\) averages as the product of its normalized angular mean and \(\mathbb E[R^m p_i p_j]\). Other weights pair to zero. Each diagonal pairing is therefore proportional to the old one at \(m-j\). These blocks span through weight \(m\) by monicity. For \(k>m\) through \(2m\), multiplication by \(R^{k-m}\) maps weight \(2m-k\) bijectively onto weight \(k\) in the quotient, by positivity on squares and perfect pairing. Thus the whole quotient is the orthogonal direct sum of the old regular modules at \(m,m-1,\ldots,0\).
+
+**Separate the blocks.** Add \(t c_j\) times the identity on each block to multiplication by \(Z\), for distinct real \(c_j\). This still commutes with \(S\). A homogeneous orbit basis of the unit stays a basis over \(\mathbb R[t]\), since every perturbation lowers degree compared with the original term. Thus the family is free and embedded in the same affine space. For \(t\ne0\) the perturbed operator is triangular by total weight, with diagonal \(t c_j\) on block \(j\). Its polynomial spectral projector at \(t c_j\) maps block \(j\) isomorphically to that generalized eigenspace, since on associated grades it is the block projection. This is \(S\)-linear. Each regular module has only multiplication endomorphisms, so the new coordinate is a polynomial graph over that factor. The projectors separate the factors. Smooth these disjoint graphs by induction, then take \(t\to0\).
+
+**Return to powers.** With \(B\) present, the length starts at \(m+1\) and is summed over \(0,\ldots,m\) at each added variable. Thus at \(n=d-2\) it is \(\binom{d+m-1}m\). Monomial comparison using \(\mathbb E B^j=j!\) gives
+\[
+ (u v+\textstyle\sum x_i^2/2)^m
+   =\frac{m!}{(2m)!}\,L_m((u+vB+x\cdot X)^{2m}).
+\]
+Fix \(L_m\) on a basis along nearby point smoothings. All polynomial moments converge by continuity of multiplication matrices. On distinct points the functional is a weighted sum of evaluations, proving the upper bound. The invertible middle pairing gives the matching lower bound by positivity in positive-definite coordinates and complex change of basis. Dimension one is immediate. This proves the claim for limits and leaves exact rank and numerical stability separate.
