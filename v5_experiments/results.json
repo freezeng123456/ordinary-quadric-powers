@@ -1,0 +1,38 @@
+{
+  "red_team_v5": {
+    "borel_weight_filter_3_3": {
+      "total_monomials": 28,
+      "weight_6_count": 4
+    },
+    "ob2_check": {
+      "obstructed": true,
+      "cokernel_dim": 1,
+      "ob2_pairing": "1"
+    }
+  },
+  "benchmarks": {
+    "cert_3_3": {
+      "n_terms": 16,
+      "pole_order": 6,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "min_residual_order": 2,
+      "verified": true
+    },
+    "cert_3_4": {
+      "n_terms": 25,
+      "pole_order": 8,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "min_residual_order": 2,
+      "verified": true
+    },
+    "divided_diff_rrqr": {
+      "kappa_raw": 35196685331627.76,
+      "kappa_preconditioned": 1.2086697209124726,
+      "cond_reduction_factor": 29120184548890.98,
+      "rel_res": 1.509808802167978e-14
+    }
+  },
+  "elapsed_s": 0.132
+}

@@ -1,0 +1,1448 @@
+{
+  "version": "v6.1",
+  "single_threaded_blas": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "tests": {
+    "redteam_1_bad_first_prime_and_truncation": {
+      "passed": true,
+      "elapsed_s": 0.000724,
+      "bad_first_prime": 1000003,
+      "crt_resets": 1,
+      "bad_primes_skipped": 2,
+      "primes_used": [
+        1000000007
+      ],
+      "confirmation_prime": 1000000009,
+      "solution": [
+        "7/3",
+        "-11/5",
+        "13/17"
+      ],
+      "single_prime_truncation_certified": false,
+      "single_prime_truncation_status": "UNCONFIRMED_TRUNCATED"
+    },
+    "redteam_2_tiny_true_coefficient_trap": {
+      "passed": true,
+      "elapsed_s": 0.001096,
+      "status": "CERTIFIED",
+      "recovered_tiny_coeff": "1/10000000000000",
+      "primes_used_count": 3,
+      "confirmation_prime": 1000000087,
+      "numerical_condition_number": 28.76917833701737
+    },
+    "redteam_3_false_positive_and_zero_divisor_pivot": {
+      "passed": true,
+      "elapsed_s": 0.00257,
+      "false_positive": {
+        "status": "NUMERICAL_FALSE_POSITIVE",
+        "certified": false,
+        "numerical_residual_norm": 7.119291619286993e-15,
+        "numerical_condition_number": 2.5636171697152724e+16
+      },
+      "zero_divisor_pivot": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "rank": 4,
+        "pivot_cols": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "x0": [
+          "3/5",
+          "-2/5"
+        ],
+        "x1": [
+          "7/10",
+          "1/2"
+        ],
+        "x2": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "redteam_4_fallback_and_orbit_regression": {
+      "passed": true,
+      "elapsed_s": 0.116119,
+      "nonsplit_quadric_fallback": {
+        "is_standard_hyperbolic": false,
+        "used_hyperbolic_fast_path": false,
+        "fallback_reason": "non_hyperbolic_quadric:missing_hyperbolic_pair_term"
+      },
+      "dense_quadric_fallback": {
+        "is_standard_hyperbolic": false,
+        "used_hyperbolic_fast_path": false,
+        "fallback_reason": "non_hyperbolic_quadric:nonzero_non_hyperbolic_entry"
+      },
+      "symmetry_breaking_fallback": {
+        "non_invariant_exact_zero": false,
+        "used_hyperbolic_fast_path": false,
+        "fallback_reason": "target_not_G_invariant"
+      },
+      "prime_bound_guard_rejected_p7": true,
+      "nonzero_kernel_existence_certified": true,
+      "orbit_compression": {
+        "(4,4)": {
+          "full_dim": 165,
+          "reduced_dim": 3,
+          "compression_ratio": 55.0,
+          "weyl_group_hyperoctahedral": "hyperoctahedral: S_2 x| (Z/2)^2",
+          "weyl_order_hyperoctahedral": 8,
+          "weyl_group_symmetric": "symmetric: S_2",
+          "weyl_order_symmetric": 2,
+          "min_prime_bound": 8,
+          "status": "CERTIFIED",
+          "exact_verified_on_original": true
+        },
+        "(4,5)": {
+          "full_dim": 286,
+          "reduced_dim": 3,
+          "compression_ratio": 95.333,
+          "weyl_group_hyperoctahedral": "hyperoctahedral: S_2 x| (Z/2)^2",
+          "weyl_order_hyperoctahedral": 8,
+          "weyl_group_symmetric": "symmetric: S_2",
+          "weyl_order_symmetric": 2,
+          "min_prime_bound": 8,
+          "status": "CERTIFIED",
+          "exact_verified_on_original": true
+        },
+        "(5,5)": {
+          "full_dim": 1001,
+          "reduced_dim": 12,
+          "compression_ratio": 83.417,
+          "weyl_group_hyperoctahedral": "hyperoctahedral: S_2 x| (Z/2)^2",
+          "weyl_order_hyperoctahedral": 8,
+          "weyl_group_symmetric": "symmetric: S_2",
+          "weyl_order_symmetric": 2,
+          "min_prime_bound": 8,
+          "status": "CERTIFIED",
+          "exact_verified_on_original": true
+        }
+      },
+      "exact_regression_3_3_and_3_4": {
+        "(3,3)": {
+          "full_dim": 28,
+          "reduced_dim": 4,
+          "status_reduced": "CERTIFIED",
+          "status_full": "CERTIFIED",
+          "exact_match_reduced_vs_full": true,
+          "solution": [
+            "-7/90",
+            "7/20",
+            "-7/20",
+            "23/180"
+          ]
+        },
+        "(3,4)": {
+          "full_dim": 45,
+          "reduced_dim": 5,
+          "status_reduced": "CERTIFIED",
+          "status_full": "CERTIFIED",
+          "exact_match_reduced_vs_full": true,
+          "solution": [
+            "9/280",
+            "-13/140",
+            "43/280",
+            "-3/28",
+            "1/35"
+          ]
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 0.120616,
+  "all_passed": true,
+  "frozen_v6_checks": [
+    {
+      "name": "frozen_v6_assert_L127",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.status == \"CERTIFIED\"",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected CERTIFIED, got CERTIFIED"
+    },
+    {
+      "name": "frozen_v6_assert_L128",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L129",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.crt_resets >= 1",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected crt_resets >= 1, got 1"
+    },
+    {
+      "name": "frozen_v6_assert_L130",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.bad_primes_skipped >= 1",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected bad_primes_skipped >= 1, got 2"
+    },
+    {
+      "name": "frozen_v6_assert_L133",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.solution == x_true",
+      "actual": true,
+      "passed": true,
+      "detail": "Solution mismatch: [Fraction(7, 3), Fraction(-11, 5), Fraction(13, 17)] != [Fraction(7, 3), Fraction(-11, 5), Fraction(13, 17)]"
+    },
+    {
+      "name": "frozen_v6_assert_L134",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_verified_on_original is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_verified_on_original is True"
+    },
+    {
+      "name": "frozen_v6_assert_L135",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_residual_max == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_residual_max == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L139",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_short.certified is False",
+      "actual": true,
+      "passed": true,
+      "detail": "Single-prime truncation MUST NOT certify!"
+    },
+    {
+      "name": "frozen_v6_assert_L177",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.status == \"CERTIFIED\"",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected CERTIFIED, got CERTIFIED"
+    },
+    {
+      "name": "frozen_v6_assert_L178",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L179",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.solution is not None",
+      "actual": true,
+      "passed": true,
+      "detail": "res.solution is not None"
+    },
+    {
+      "name": "frozen_v6_assert_L180",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.solution[1] == Fraction(1, 10**13)",
+      "actual": true,
+      "passed": true,
+      "detail": "Failed to recover exact 1/10^13: got 1/10000000000000"
+    },
+    {
+      "name": "frozen_v6_assert_L183",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.solution == x_true",
+      "actual": true,
+      "passed": true,
+      "detail": "res.solution == x_true"
+    },
+    {
+      "name": "frozen_v6_assert_L184",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_verified_on_original is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_verified_on_original is True"
+    },
+    {
+      "name": "frozen_v6_assert_L185",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_residual_max == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_residual_max == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L224",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_fp.numerical_residual_norm < 1e-12",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected float residual < 1e-12, got 7.119291619286993e-15"
+    },
+    {
+      "name": "frozen_v6_assert_L227",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_fp.status == \"NUMERICAL_FALSE_POSITIVE\"",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected NUMERICAL_FALSE_POSITIVE, got NUMERICAL_FALSE_POSITIVE"
+    },
+    {
+      "name": "frozen_v6_assert_L230",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_fp.certified is False",
+      "actual": true,
+      "passed": true,
+      "detail": "res_fp.certified is False"
+    },
+    {
+      "name": "frozen_v6_assert_L249",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.status == \"CERTIFIED\"",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected CERTIFIED, got CERTIFIED"
+    },
+    {
+      "name": "frozen_v6_assert_L250",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_zd.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L251",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.solution_blocks is not None",
+      "actual": true,
+      "passed": true,
+      "detail": "res_zd.solution_blocks is not None"
+    },
+    {
+      "name": "frozen_v6_assert_L252",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.solution_blocks[0] == x0_true",
+      "actual": true,
+      "passed": true,
+      "detail": "res_zd.solution_blocks[0] == x0_true"
+    },
+    {
+      "name": "frozen_v6_assert_L253",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.solution_blocks[1] == x1_true",
+      "actual": true,
+      "passed": true,
+      "detail": "res_zd.solution_blocks[1] == x1_true"
+    },
+    {
+      "name": "frozen_v6_assert_L254",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.solution_blocks[2] == x2_true",
+      "actual": true,
+      "passed": true,
+      "detail": "res_zd.solution_blocks[2] == x2_true"
+    },
+    {
+      "name": "frozen_v6_assert_L255",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.exact_verified_on_original is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_zd.exact_verified_on_original is True"
+    },
+    {
+      "name": "frozen_v6_assert_L256",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_zd.exact_residual_max == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "res_zd.exact_residual_max == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L298",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_nonsplit.is_standard_hyperbolic is False",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_nonsplit.is_standard_hyperbolic is False"
+    },
+    {
+      "name": "frozen_v6_assert_L299",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_nonsplit.used_hyperbolic_fast_path is False",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_nonsplit.used_hyperbolic_fast_path is False"
+    },
+    {
+      "name": "frozen_v6_assert_L300",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_nonsplit.reduced_dim == eq_nonsplit.full_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_nonsplit.reduced_dim == eq_nonsplit.full_dim"
+    },
+    {
+      "name": "frozen_v6_assert_L301",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_nonsplit.fallback_reason is not None",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_nonsplit.fallback_reason is not None"
+    },
+    {
+      "name": "frozen_v6_assert_L319",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_dense.is_standard_hyperbolic is False",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_dense.is_standard_hyperbolic is False"
+    },
+    {
+      "name": "frozen_v6_assert_L320",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_dense.used_hyperbolic_fast_path is False",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_dense.used_hyperbolic_fast_path is False"
+    },
+    {
+      "name": "frozen_v6_assert_L321",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_dense.reduced_dim == eq_dense.full_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_dense.reduced_dim == eq_dense.full_dim"
+    },
+    {
+      "name": "frozen_v6_assert_L328",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_broken.is_standard_hyperbolic is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_broken.is_standard_hyperbolic is True"
+    },
+    {
+      "name": "frozen_v6_assert_L329",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_broken.non_invariant_exact_zero is False",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_broken.non_invariant_exact_zero is False"
+    },
+    {
+      "name": "frozen_v6_assert_L330",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_broken.used_hyperbolic_fast_path is False",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_broken.used_hyperbolic_fast_path is False"
+    },
+    {
+      "name": "frozen_v6_assert_L331",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_broken.fallback_reason == \"target_not_G_invariant\"",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_broken.fallback_reason == \"target_not_G_invariant\""
+    },
+    {
+      "name": "frozen_v6_assert_L339",
+      "category": "frozen_v6_threshold",
+      "threshold": "prime_bound_rejected is True",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected AssertionError for p=7 <= max(d+1, |W|)=8"
+    },
+    {
+      "name": "frozen_v6_assert_L347",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_33_ker.used_hyperbolic_fast_path is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_33_ker.used_hyperbolic_fast_path is True"
+    },
+    {
+      "name": "frozen_v6_assert_L348",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_33_ker.existence_decoupled_from_complement_kernel is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_33_ker.existence_decoupled_from_complement_kernel is True"
+    },
+    {
+      "name": "frozen_v6_assert_L357",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_ker.status == \"CERTIFIED\" and res_ker.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_ker.status == \"CERTIFIED\" and res_ker.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L358",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_ker.exact_verified_on_original is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_ker.exact_verified_on_original is True"
+    },
+    {
+      "name": "frozen_v6_assert_L385",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.used_hyperbolic_fast_path is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.used_hyperbolic_fast_path is True"
+    },
+    {
+      "name": "frozen_v6_assert_L386",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.non_invariant_exact_zero is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.non_invariant_exact_zero is True"
+    },
+    {
+      "name": "frozen_v6_assert_L387",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.basis_g_stable is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.basis_g_stable is True"
+    },
+    {
+      "name": "frozen_v6_assert_L388",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.reduced_dim == expected_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "Orbit compression (4,4): expected 3, got 3"
+    },
+    {
+      "name": "frozen_v6_assert_L391",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_sym.reduced_dim == expected_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_sym.reduced_dim == expected_dim"
+    },
+    {
+      "name": "frozen_v6_assert_L392",
+      "category": "frozen_v6_threshold",
+      "threshold": "\"S_\" in eq_hyp.weyl_group_label and \"(Z/2)\" in eq_hyp.weyl_group_label",
+      "actual": true,
+      "passed": true,
+      "detail": "\"S_\" in eq_hyp.weyl_group_label and \"(Z/2)\" in eq_hyp.weyl_group_label"
+    },
+    {
+      "name": "frozen_v6_assert_L393",
+      "category": "frozen_v6_threshold",
+      "threshold": "\"S_\" in eq_sym.weyl_group_label",
+      "actual": true,
+      "passed": true,
+      "detail": "\"S_\" in eq_sym.weyl_group_label"
+    },
+    {
+      "name": "frozen_v6_assert_L405",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.status == \"CERTIFIED\"",
+      "actual": true,
+      "passed": true,
+      "detail": "(4,4) failed certification: CERTIFIED"
+    },
+    {
+      "name": "frozen_v6_assert_L406",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L407",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_verified_on_original is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_verified_on_original is True"
+    },
+    {
+      "name": "frozen_v6_assert_L408",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_residual_max == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_residual_max == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L385",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.used_hyperbolic_fast_path is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.used_hyperbolic_fast_path is True"
+    },
+    {
+      "name": "frozen_v6_assert_L386",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.non_invariant_exact_zero is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.non_invariant_exact_zero is True"
+    },
+    {
+      "name": "frozen_v6_assert_L387",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.basis_g_stable is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.basis_g_stable is True"
+    },
+    {
+      "name": "frozen_v6_assert_L388",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.reduced_dim == expected_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "Orbit compression (4,5): expected 3, got 3"
+    },
+    {
+      "name": "frozen_v6_assert_L391",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_sym.reduced_dim == expected_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_sym.reduced_dim == expected_dim"
+    },
+    {
+      "name": "frozen_v6_assert_L392",
+      "category": "frozen_v6_threshold",
+      "threshold": "\"S_\" in eq_hyp.weyl_group_label and \"(Z/2)\" in eq_hyp.weyl_group_label",
+      "actual": true,
+      "passed": true,
+      "detail": "\"S_\" in eq_hyp.weyl_group_label and \"(Z/2)\" in eq_hyp.weyl_group_label"
+    },
+    {
+      "name": "frozen_v6_assert_L393",
+      "category": "frozen_v6_threshold",
+      "threshold": "\"S_\" in eq_sym.weyl_group_label",
+      "actual": true,
+      "passed": true,
+      "detail": "\"S_\" in eq_sym.weyl_group_label"
+    },
+    {
+      "name": "frozen_v6_assert_L405",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.status == \"CERTIFIED\"",
+      "actual": true,
+      "passed": true,
+      "detail": "(4,5) failed certification: CERTIFIED"
+    },
+    {
+      "name": "frozen_v6_assert_L406",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L407",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_verified_on_original is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_verified_on_original is True"
+    },
+    {
+      "name": "frozen_v6_assert_L408",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_residual_max == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_residual_max == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L72",
+      "category": "frozen_v6_threshold",
+      "threshold": "len(params) == eq_preview.reduced_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "len(params) == eq_preview.reduced_dim"
+    },
+    {
+      "name": "frozen_v6_assert_L385",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.used_hyperbolic_fast_path is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.used_hyperbolic_fast_path is True"
+    },
+    {
+      "name": "frozen_v6_assert_L386",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.non_invariant_exact_zero is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.non_invariant_exact_zero is True"
+    },
+    {
+      "name": "frozen_v6_assert_L387",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.basis_g_stable is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_hyp.basis_g_stable is True"
+    },
+    {
+      "name": "frozen_v6_assert_L388",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_hyp.reduced_dim == expected_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "Orbit compression (5,5): expected 12, got 12"
+    },
+    {
+      "name": "frozen_v6_assert_L391",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_sym.reduced_dim == expected_dim",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_sym.reduced_dim == expected_dim"
+    },
+    {
+      "name": "frozen_v6_assert_L392",
+      "category": "frozen_v6_threshold",
+      "threshold": "\"S_\" in eq_hyp.weyl_group_label and \"(Z/2)\" in eq_hyp.weyl_group_label",
+      "actual": true,
+      "passed": true,
+      "detail": "\"S_\" in eq_hyp.weyl_group_label and \"(Z/2)\" in eq_hyp.weyl_group_label"
+    },
+    {
+      "name": "frozen_v6_assert_L393",
+      "category": "frozen_v6_threshold",
+      "threshold": "\"S_\" in eq_sym.weyl_group_label",
+      "actual": true,
+      "passed": true,
+      "detail": "\"S_\" in eq_sym.weyl_group_label"
+    },
+    {
+      "name": "frozen_v6_assert_L405",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.status == \"CERTIFIED\"",
+      "actual": true,
+      "passed": true,
+      "detail": "(5,5) failed certification: CERTIFIED"
+    },
+    {
+      "name": "frozen_v6_assert_L406",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L407",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_verified_on_original is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_verified_on_original is True"
+    },
+    {
+      "name": "frozen_v6_assert_L408",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.exact_residual_max == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "res.exact_residual_max == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L435",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_res.used_hyperbolic_fast_path is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_res.used_hyperbolic_fast_path is True"
+    },
+    {
+      "name": "frozen_v6_assert_L436",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_res.non_invariant_exact_zero is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_res.non_invariant_exact_zero is True"
+    },
+    {
+      "name": "frozen_v6_assert_L451",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_reduced.status == \"CERTIFIED\" and res_reduced.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_reduced.status == \"CERTIFIED\" and res_reduced.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L452",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_full.status == \"CERTIFIED\" and res_full.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_full.status == \"CERTIFIED\" and res_full.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L453",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_reduced.solution == res_full.solution",
+      "actual": true,
+      "passed": true,
+      "detail": "(3,3) reduced vs full solution mismatch!"
+    },
+    {
+      "name": "frozen_v6_assert_L459",
+      "category": "frozen_v6_threshold",
+      "threshold": "ok_full is True and max_res_full == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "ok_full is True and max_res_full == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L435",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_res.used_hyperbolic_fast_path is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_res.used_hyperbolic_fast_path is True"
+    },
+    {
+      "name": "frozen_v6_assert_L436",
+      "category": "frozen_v6_threshold",
+      "threshold": "eq_res.non_invariant_exact_zero is True",
+      "actual": true,
+      "passed": true,
+      "detail": "eq_res.non_invariant_exact_zero is True"
+    },
+    {
+      "name": "frozen_v6_assert_L451",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_reduced.status == \"CERTIFIED\" and res_reduced.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_reduced.status == \"CERTIFIED\" and res_reduced.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L452",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_full.status == \"CERTIFIED\" and res_full.certified is True",
+      "actual": true,
+      "passed": true,
+      "detail": "res_full.status == \"CERTIFIED\" and res_full.certified is True"
+    },
+    {
+      "name": "frozen_v6_assert_L453",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_reduced.solution == res_full.solution",
+      "actual": true,
+      "passed": true,
+      "detail": "(3,4) reduced vs full solution mismatch!"
+    },
+    {
+      "name": "frozen_v6_assert_L459",
+      "category": "frozen_v6_threshold",
+      "threshold": "ok_full is True and max_res_full == Fraction(0)",
+      "actual": true,
+      "passed": true,
+      "detail": "ok_full is True and max_res_full == Fraction(0)"
+    },
+    {
+      "name": "frozen_v6_assert_L518",
+      "category": "frozen_v6_threshold",
+      "threshold": "total_elapsed < 20.0",
+      "actual": true,
+      "passed": true,
+      "detail": "Benchmark exceeded 20s budget: 0.121s"
+    }
+  ],
+  "original_baseline_audit": {
+    "repo": "ordinary-quadric-powers",
+    "original_problem_alignment": {
+      "title": "Symmetric border rank of ordinary powers of quadrics",
+      "formula": "R_sym(Q^m)=binom(d+m-1,m)",
+      "v6_qt_certs": [],
+      "v5_qt_certs": {
+        "(3,3)": {
+          "d": 3,
+          "m": 3,
+          "target": 10,
+          "ok": true,
+          "dt": 0.038619
+        },
+        "(3,4)": {
+          "d": 3,
+          "m": 4,
+          "target": 15,
+          "ok": true,
+          "dt": 0.08968
+        }
+      },
+      "qt_cert_per_case": {
+        "(3,3)": {
+          "d": 3,
+          "m": 3,
+          "target_border_rank": 10,
+          "v6_present": false,
+          "v5_present": true,
+          "identity_verified": true,
+          "actual_n_terms": 16,
+          "distinct_forms": 16,
+          "rank_matches_target": false,
+          "gap_reason": "v5_identity_ok_but_rank_exceeds_target(16>10);v6_missing",
+          "neg_cancelled": true,
+          "t0_exact": true,
+          "pole_order": 6,
+          "min_residual_order": 2
+        },
+        "(3,4)": {
+          "d": 3,
+          "m": 4,
+          "target_border_rank": 15,
+          "v6_present": false,
+          "v5_present": true,
+          "identity_verified": true,
+          "actual_n_terms": 25,
+          "distinct_forms": 25,
+          "rank_matches_target": false,
+          "gap_reason": "v5_identity_ok_but_rank_exceeds_target(25>15);v6_missing",
+          "neg_cancelled": true,
+          "t0_exact": true,
+          "pole_order": 8,
+          "min_residual_order": 2
+        },
+        "(4,4)": {
+          "d": 4,
+          "m": 4,
+          "target_border_rank": 35,
+          "v6_present": false,
+          "v5_present": false,
+          "identity_verified": false,
+          "actual_n_terms": null,
+          "distinct_forms": null,
+          "rank_matches_target": false,
+          "gap_reason": "missing_in_both_v5_and_v6"
+        },
+        "(4,5)": {
+          "d": 4,
+          "m": 5,
+          "target_border_rank": 56,
+          "v6_present": false,
+          "v5_present": false,
+          "identity_verified": false,
+          "actual_n_terms": null,
+          "distinct_forms": null,
+          "rank_matches_target": false,
+          "gap_reason": "missing_in_both_v5_and_v6"
+        },
+        "(5,5)": {
+          "d": 5,
+          "m": 5,
+          "target_border_rank": 126,
+          "v6_present": false,
+          "v5_present": false,
+          "identity_verified": false,
+          "actual_n_terms": null,
+          "distinct_forms": null,
+          "rank_matches_target": false,
+          "gap_reason": "missing_in_both_v5_and_v6"
+        }
+      },
+      "orbits": {
+        "(3,3)": {
+          "target_rank": 10,
+          "hyp": {
+            "ok": true,
+            "full": 91,
+            "red": 7,
+            "ratio": 13.0,
+            "fb": false,
+            "dt": 0.000546
+          },
+          "sos": {
+            "ok": true,
+            "full": 91,
+            "red": 91,
+            "ratio": 1.0,
+            "fb": true,
+            "dt": 0.006645
+          },
+          "v6_qt_cert": false
+        },
+        "(3,4)": {
+          "target_rank": 15,
+          "hyp": {
+            "ok": true,
+            "full": 153,
+            "red": 9,
+            "ratio": 17.0,
+            "fb": false,
+            "dt": 0.000681
+          },
+          "sos": {
+            "ok": true,
+            "full": 153,
+            "red": 153,
+            "ratio": 1.0,
+            "fb": true,
+            "dt": 0.0105
+          },
+          "v6_qt_cert": false
+        },
+        "(4,4)": {
+          "target_rank": 35,
+          "hyp": {
+            "ok": true,
+            "full": 969,
+            "red": 5,
+            "ratio": 193.8,
+            "fb": false,
+            "dt": 0.003533
+          },
+          "sos": {
+            "ok": true,
+            "full": 969,
+            "red": 969,
+            "ratio": 1.0,
+            "fb": true,
+            "dt": 0.040786
+          },
+          "v6_qt_cert": false
+        },
+        "(4,5)": {
+          "target_rank": 56,
+          "hyp": {
+            "ok": true,
+            "full": 1771,
+            "red": 6,
+            "ratio": 295.1667,
+            "fb": false,
+            "dt": 0.006698
+          },
+          "sos": {
+            "ok": true,
+            "full": 1771,
+            "red": 1771,
+            "ratio": 1.0,
+            "fb": true,
+            "dt": 0.07586
+          },
+          "v6_qt_cert": false
+        },
+        "(5,5)": {
+          "target_rank": 126,
+          "hyp": {
+            "ok": true,
+            "full": 10626,
+            "red": 36,
+            "ratio": 295.1667,
+            "fb": false,
+            "dt": 0.040101
+          },
+          "sos": {
+            "ok": true,
+            "full": 10626,
+            "red": 10626,
+            "ratio": 1.0,
+            "fb": true,
+            "dt": 0.396688
+          },
+          "v6_qt_cert": false
+        }
+      }
+    },
+    "comparisons": {
+      "solver_suite": {
+        "summary": {
+          "v6_1": {
+            "exact_rate": 1.0,
+            "elapsed_s": 0.003401
+          },
+          "v5_1": {
+            "exact_rate": 0.0,
+            "elapsed_s": 0.000227
+          },
+          "sympy_lu": {
+            "exact_rate": 1.0,
+            "elapsed_s": 0.004086
+          },
+          "numpy_lstsq": {
+            "exact_rate": 0.0,
+            "elapsed_s": 0.000349
+          }
+        },
+        "cases": [
+          {
+            "id": "well_5x5",
+            "v6_1": {
+              "avail": true,
+              "claimed": true,
+              "exact": true,
+              "dt": 0.001544
+            },
+            "v5_1": {
+              "avail": false,
+              "claimed": false,
+              "exact": false,
+              "dt": 0.000108
+            },
+            "sympy_lu": {
+              "avail": true,
+              "claimed": true,
+              "exact": true,
+              "dt": 0.002142
+            },
+            "numpy_lstsq": {
+              "avail": true,
+              "claimed": true,
+              "exact": false,
+              "dt": 0.000169,
+              "res": 1.7763568394002505e-15,
+              "rank": 5
+            }
+          },
+          {
+            "id": "bad_prime",
+            "v6_1": {
+              "avail": true,
+              "claimed": true,
+              "exact": true,
+              "dt": 0.001016
+            },
+            "v5_1": {
+              "avail": false,
+              "claimed": false,
+              "exact": false,
+              "dt": 7.9e-05
+            },
+            "sympy_lu": {
+              "avail": true,
+              "claimed": true,
+              "exact": true,
+              "dt": 0.001201
+            },
+            "numpy_lstsq": {
+              "avail": true,
+              "claimed": false,
+              "exact": false,
+              "dt": 9.2e-05,
+              "res": 3.147704319417244e-12,
+              "rank": 3
+            }
+          },
+          {
+            "id": "ill_1e13",
+            "v6_1": {
+              "avail": true,
+              "claimed": true,
+              "exact": true,
+              "dt": 0.000841
+            },
+            "v5_1": {
+              "avail": false,
+              "claimed": false,
+              "exact": false,
+              "dt": 4e-05
+            },
+            "sympy_lu": {
+              "avail": true,
+              "claimed": true,
+              "exact": true,
+              "dt": 0.000743
+            },
+            "numpy_lstsq": {
+              "avail": true,
+              "claimed": true,
+              "exact": false,
+              "dt": 8.8e-05,
+              "res": 1.1796119636642288e-16,
+              "rank": 3
+            }
+          }
+        ]
+      },
+      "trap_1e14": {
+        "false_positives": {
+          "v6_1": 0,
+          "v5_1": 0,
+          "sympy_lu": 0,
+          "numpy_lstsq": 2
+        },
+        "cases": [
+          {
+            "id": "trap_1e14_dup",
+            "truth": "inconsistent_over_Q",
+            "v6_1": {
+              "avail": true,
+              "claimed": false,
+              "exact": false,
+              "dt": 0.000712
+            },
+            "v5_1": {
+              "avail": false,
+              "claimed": false,
+              "exact": false,
+              "dt": 3.2e-05
+            },
+            "sympy_lu": {
+              "avail": true,
+              "claimed": false,
+              "exact": false,
+              "dt": 0.000699
+            },
+            "numpy_lstsq": {
+              "avail": true,
+              "claimed": true,
+              "exact": false,
+              "dt": 7.5e-05,
+              "res": 5.329070518200751e-15,
+              "rank": 2
+            }
+          },
+          {
+            "id": "trap_1e14_dep",
+            "truth": "inconsistent_over_Q",
+            "v6_1": {
+              "avail": true,
+              "claimed": false,
+              "exact": false,
+              "dt": 0.000728
+            },
+            "v5_1": {
+              "avail": false,
+              "claimed": false,
+              "exact": false,
+              "dt": 2.8e-05
+            },
+            "sympy_lu": {
+              "avail": true,
+              "claimed": false,
+              "exact": false,
+              "dt": 0.000604
+            },
+            "numpy_lstsq": {
+              "avail": true,
+              "claimed": true,
+              "exact": false,
+              "dt": 6.8e-05,
+              "res": 4.884981308350689e-15,
+              "rank": 2
+            }
+          }
+        ]
+      },
+      "bad_prime_misjudgment": {
+        "default_3_bad_primes_consistent": {
+          "truth": "consistent_full_rank_over_Q",
+          "bad_primes_hit": [
+            1000000009,
+            1000000021,
+            1000000033
+          ],
+          "sympy_lu_exact": true,
+          "v6_status": "INCONSISTENT",
+          "v6_certified": false,
+          "v6_rank": 1,
+          "misjudged": true,
+          "notes": [
+            "Inconsistent across 3 primes at rank 1."
+          ]
+        },
+        "custom_3_bad_primes_consistent": {
+          "truth": "consistent_full_rank_over_Q",
+          "primes_passed": [
+            7,
+            11,
+            13,
+            17,
+            19,
+            23
+          ],
+          "sympy_lu_exact": true,
+          "v6_status": "NUMERICAL_FALSE_POSITIVE",
+          "v6_certified": false,
+          "v6_rank": 1,
+          "misjudged": true,
+          "notes": [
+            "Inconsistent across 3 primes at rank 1."
+          ]
+        },
+        "default_2_bad_primes_consistent": {
+          "truth": "consistent_full_rank_over_Q",
+          "bad_primes_hit": [
+            1000000009,
+            1000000021
+          ],
+          "v6_status": "CERTIFIED",
+          "v6_certified": true,
+          "v6_exact": true,
+          "bad_primes_skipped": 2
+        },
+        "default_3_bad_primes_inconsistent_no_fp": {
+          "truth": "inconsistent_over_Q_but_consistent_mod_p1_p2_p3",
+          "bad_primes_fooled_mod_p": [
+            1000000009,
+            1000000021,
+            1000000033
+          ],
+          "v6_status": "INCONSISTENT",
+          "v6_certified": false,
+          "false_positive": false,
+          "notes": [
+            "Candidate confirmed at prime 1000000033 but failed exact original verification (max_res=1000000063000001179000006237); continuing CRT.",
+            "Inconsistent across 3 primes at rank 2."
+          ]
+        }
+      }
+    },
+    "checks": [
+      {
+        "name": "load_v6",
+        "category": "env",
+        "threshold": "loads",
+        "actual": true,
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "load_v5",
+        "category": "env",
+        "threshold": "loads",
+        "actual": true,
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "orig_v5_qt_3_3",
+        "category": "orig",
+        "threshold": "verified",
+        "actual": true,
+        "passed": true,
+        "detail": "v5(3,3)=True"
+      },
+      {
+        "name": "orig_v5_qt_3_4",
+        "category": "orig",
+        "threshold": "verified",
+        "actual": true,
+        "passed": true,
+        "detail": "v5(3,4)=True"
+      },
+      {
+        "name": "orig_v6_qt_cert_all_5",
+        "category": "orig",
+        "threshold": "Q[t] certs (3,3)..(5,5)",
+        "actual": 0,
+        "passed": false,
+        "detail": "v6.1 has orbit reduction+solver only; no explicit Q[t] cert for (4,4)/(4,5)/(5,5)"
+      },
+      {
+        "name": "orig_v6_orbits_all_5",
+        "category": "orig",
+        "threshold": "5/5 hyp ratio>1",
+        "actual": "5/5",
+        "passed": true,
+        "detail": "ratios=[13.0, 17.0, 193.8, 295.1667, 295.1667]"
+      },
+      {
+        "name": "cmp_v6_exact_rate",
+        "category": "solver",
+        "threshold": "==1.0",
+        "actual": 1.0,
+        "passed": true,
+        "detail": "{'v6_1': 3, 'v5_1': 0, 'sympy_lu': 3, 'numpy_lstsq': 0}"
+      },
+      {
+        "name": "cmp_1e14_zero_fp",
+        "category": "trap",
+        "threshold": "==0 FP",
+        "actual": 0,
+        "passed": true,
+        "detail": "FP={'v6_1': 0, 'v5_1': 0, 'sympy_lu': 0, 'numpy_lstsq': 2}"
+      },
+      {
+        "name": "qt_cert_per_case_rank_audit",
+        "category": "orig_qt_cert",
+        "threshold": "5/5 exact-rank Q[t] certs",
+        "actual": "0/5",
+        "passed": false,
+        "detail": "v5(3,3) uses 16>10 terms, v5(3,4) uses 25>15 terms; (4,4)/(4,5)/(5,5) missing in both v5 & v6; v6 has 0/5 Q[t] certs."
+      },
+      {
+        "name": "bad_prime_false_inconsistency_default",
+        "category": "bad_prime",
+        "threshold": "certified & exact on consistent det=p1*p2*p3",
+        "actual": "INCONSISTENT",
+        "passed": false,
+        "detail": "Consistent full-rank system over Q misjudged as INCONSISTENT after 3 default bad primes."
+      },
+      {
+        "name": "bad_prime_false_nfp_custom",
+        "category": "bad_prime",
+        "threshold": "certified & exact on consistent det=1001",
+        "actual": "NUMERICAL_FALSE_POSITIVE",
+        "passed": false,
+        "detail": "Consistent well-conditioned system (cond=1001) misjudged as NUMERICAL_FALSE_POSITIVE when 3 bad primes precede 3 good primes."
+      },
+      {
+        "name": "bad_prime_2bad_recovery_and_0fp",
+        "category": "bad_prime",
+        "threshold": "recovers on 2 bad primes & 0 FP on mod-p1p2p3 trap",
+        "actual": true,
+        "passed": true,
+        "detail": "Recovers on 2 bad default primes (CRT reset) and exact check prevents false positive on inconsistent-over-Q trap."
+      },
+      {
+        "name": "runtime",
+        "category": "perf",
+        "threshold": "<6.0s",
+        "actual": 0.899025,
+        "passed": true,
+        "detail": "0.8990s"
+      }
+    ],
+    "summary": {
+      "passed": 9,
+      "total": 13,
+      "failed": [
+        "orig_v6_qt_cert_all_5",
+        "qt_cert_per_case_rank_audit",
+        "bad_prime_false_inconsistency_default",
+        "bad_prime_false_nfp_custom"
+      ],
+      "elapsed_s": 0.899025
+    },
+    "elapsed_s": 0.899025
+  },
+  "verification_summary": {
+    "frozen_v6_passed": 89,
+    "frozen_v6_failed": 0,
+    "frozen_v6_total": 89,
+    "audit_passed": 9,
+    "audit_failed": 4,
+    "audit_total": 13,
+    "original_problem_aligned": null,
+    "frozen_v6_failed_names": [],
+    "audit_failed_names": [
+      "orig_v6_qt_cert_all_5",
+      "qt_cert_per_case_rank_audit",
+      "bad_prime_false_inconsistency_default",
+      "bad_prime_false_nfp_custom"
+    ]
+  }
+}

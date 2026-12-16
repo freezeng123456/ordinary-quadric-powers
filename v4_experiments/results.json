@@ -1,0 +1,522 @@
+{
+  "version": "v4.1",
+  "environment": {
+    "python_version": "3.11.2",
+    "machine": "x86_64",
+    "numpy_version": "2.1.3",
+    "sympy_version": "1.13.3",
+    "mpmath_version": "1.3.0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "total_runtime_sec": 2.144,
+  "all_assertions_passed": true,
+  "red_team_1_x3y": {
+    "passed": true,
+    "elapsed_ms": 186.533,
+    "true_waring_rank": 4,
+    "border_rank": 2,
+    "certificate_O_t": {
+      "name": "x^3*y_one_sided_O(t)",
+      "d": 2,
+      "degree": 4,
+      "lower_bound": 2,
+      "upper_bound": 2,
+      "is_tight": true,
+      "pole_order": 1,
+      "residual_order": 1,
+      "neg_powers_cancelled": true,
+      "t0_exact_match": true,
+      "leading_residual": "3*x**2*y**2/2",
+      "verified": true
+    },
+    "certificate_O_t2": {
+      "name": "x^3*y_symmetric_O(t^2)",
+      "d": 2,
+      "degree": 4,
+      "lower_bound": 2,
+      "upper_bound": 2,
+      "is_tight": true,
+      "pole_order": 1,
+      "residual_order": 2,
+      "neg_powers_cancelled": true,
+      "t0_exact_match": true,
+      "leading_residual": "x*y**3",
+      "verified": true
+    },
+    "obstruction_report": {
+      "name": "x^3*y_pole1_lift_to_O(t^3)",
+      "pole_order": 1,
+      "target_lift_order": 2,
+      "jacobian_shape": [
+        20,
+        12
+      ],
+      "jacobian_rank": 5,
+      "cokernel_dim": 15,
+      "obstructed": true,
+      "obstruction_value": "1",
+      "obstructed_monomials": [
+        "t^2:x*y^3 (coeff=1)"
+      ],
+      "cokernel_witness": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "message": "检测到固定极点阶次 p=1 在 O(t^2) 阶存在不可消除代数障碍：余核向量满足 v^T J = 0 且 v^T E_2 = 1 != 0。"
+    }
+  },
+  "red_team_2_high_residual_ls": {
+    "passed": true,
+    "elapsed_ms": 168.223,
+    "matrix_shape": [
+      80,
+      20
+    ],
+    "kappa_A": 9999999.998493424,
+    "kappa_LS": 9999896658424.402,
+    "optimal_alpha": 7.071067812930789e-08,
+    "float64_qr": {
+      "rel_err": 2.0768042341459947e-05,
+      "time_ms": 0.614
+    },
+    "augmented_direct_lu": {
+      "alpha_1_0_kappa_M": 162657382026275.06,
+      "alpha_1_0_rel_err": 0.00044202301218747216,
+      "alpha_opt_kappa_M": 14142136.128121374,
+      "alpha_opt_rel_err": 5.583712754919886e-05,
+      "kappa_M_reduction_factor": 11501613.37386888
+    },
+    "bjorck_alpha_1_0": {
+      "rel_err": 0.0,
+      "kappa_M": 162657382026275.06,
+      "iterations": 3,
+      "time_ms": 3.341,
+      "step_history": [
+        2.0768042340152555e-05,
+        1.3091908088759148e-15,
+        4.831960775027005e-21
+      ]
+    },
+    "v41_auto_eft_dd_bjorck": {
+      "mode_used": "eft_dd_bjorck",
+      "rel_err": 0.0,
+      "kappa_M": 14142136.128121374,
+      "iterations": 3,
+      "time_ms": 1.179,
+      "step_history": [
+        2.076804234015306e-05,
+        1.3086925732934334e-15,
+        4.883533101394609e-21
+      ]
+    },
+    "v41_mpmath_bjorck_hp50": {
+      "rel_err": 0.0,
+      "iterations": 3,
+      "time_ms": 64.091
+    }
+  },
+  "must_fix_2_small_matrix_gemv": {
+    "passed": true,
+    "shapes": [
+      {
+        "shape": [
+          45,
+          15
+        ],
+        "ozaki_ref_ms": 0.1364,
+        "eft_dd_ms": 0.0618,
+        "mpmath_hp50_ms": 4.6935,
+        "speedup_eft_dd_vs_ozaki": 2.21,
+        "speedup_eft_dd_vs_mpmath": 75.97,
+        "eft_dd_rel_err": 0.0,
+        "ozaki_rel_err": 9.870945272521942e-17
+      },
+      {
+        "shape": [
+          70,
+          15
+        ],
+        "ozaki_ref_ms": 0.1427,
+        "eft_dd_ms": 0.0632,
+        "mpmath_hp50_ms": 8.4279,
+        "speedup_eft_dd_vs_ozaki": 2.26,
+        "speedup_eft_dd_vs_mpmath": 133.31,
+        "eft_dd_rel_err": 0.0,
+        "ozaki_rel_err": 1.2229960620592773e-16
+      },
+      {
+        "shape": [
+          84,
+          20
+        ],
+        "ozaki_ref_ms": 0.1649,
+        "eft_dd_ms": 0.0911,
+        "mpmath_hp50_ms": 14.7413,
+        "speedup_eft_dd_vs_ozaki": 1.81,
+        "speedup_eft_dd_vs_mpmath": 161.81,
+        "eft_dd_rel_err": 0.0,
+        "ozaki_rel_err": 1.4959404781477642e-16
+      },
+      {
+        "shape": [
+          210,
+          35
+        ],
+        "ozaki_ref_ms": 0.2992,
+        "eft_dd_ms": 0.2158,
+        "mpmath_hp50_ms": 60.5902,
+        "speedup_eft_dd_vs_ozaki": 1.39,
+        "speedup_eft_dd_vs_mpmath": 280.77,
+        "eft_dd_rel_err": 0.0,
+        "ozaki_rel_err": 1.3529868689806414e-16
+      }
+    ]
+  },
+  "red_team_3_fb_and_dm_benchmarks": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "(3,2)",
+        "d": 3,
+        "m": 2,
+        "shape": [
+          15,
+          6
+        ],
+        "fb_theoretical_diag_ratio": 3.464,
+        "fb_isotropic_kappa_reduction": 1.049,
+        "kappa_monomial": 7924.165054903901,
+        "kappa_fb": 6239.014819468916,
+        "fb_clustered_kappa_reduction": 1.27,
+        "kappa_LS_fb": 7364.275386340839,
+        "float64_qr": {
+          "time_ms": 0.0629,
+          "rel_err": 2.56104496379372e-13
+        },
+        "v41_eft_dd_bjorck": {
+          "time_ms": 0.3955,
+          "iterations": 2,
+          "rel_err": 0.0,
+          "speedup_vs_mpmath_full": 9.51,
+          "speedup_vs_mpmath_ir": 9.26
+        },
+        "v41_mpmath_bjorck_hp50": {
+          "time_ms": 3.6606,
+          "iterations": 2,
+          "rel_err": 0.0
+        },
+        "mpmath_full_hp50": {
+          "time_ms": 3.7611
+        }
+      },
+      {
+        "case": "(3,3)",
+        "d": 3,
+        "m": 3,
+        "shape": [
+          28,
+          10
+        ],
+        "fb_theoretical_diag_ratio": 9.487,
+        "fb_isotropic_kappa_reduction": 1.119,
+        "kappa_monomial": 99.88830608943216,
+        "kappa_fb": 144.51900970813085,
+        "fb_clustered_kappa_reduction": 0.691,
+        "kappa_LS_fb": 145.88375203291466,
+        "float64_qr": {
+          "time_ms": 0.069,
+          "rel_err": 1.917116101516532e-15
+        },
+        "v41_eft_dd_bjorck": {
+          "time_ms": 0.4812,
+          "iterations": 2,
+          "rel_err": 0.0,
+          "speedup_vs_mpmath_full": 25.48,
+          "speedup_vs_mpmath_ir": 19.81
+        },
+        "v41_mpmath_bjorck_hp50": {
+          "time_ms": 9.5333,
+          "iterations": 2,
+          "rel_err": 0.0
+        },
+        "mpmath_full_hp50": {
+          "time_ms": 12.2628
+        }
+      },
+      {
+        "case": "(4,2)",
+        "d": 4,
+        "m": 2,
+        "shape": [
+          35,
+          10
+        ],
+        "fb_theoretical_diag_ratio": 4.899,
+        "fb_isotropic_kappa_reduction": 1.088,
+        "kappa_monomial": 43.776249445468615,
+        "kappa_fb": 38.13279372916005,
+        "fb_clustered_kappa_reduction": 1.148,
+        "kappa_LS_fb": 38.17718799011982,
+        "float64_qr": {
+          "time_ms": 0.0828,
+          "rel_err": 1.2038831630152003e-15
+        },
+        "v41_eft_dd_bjorck": {
+          "time_ms": 0.546,
+          "iterations": 2,
+          "rel_err": 0.0,
+          "speedup_vs_mpmath_full": 19.71,
+          "speedup_vs_mpmath_ir": 21.14
+        },
+        "v41_mpmath_bjorck_hp50": {
+          "time_ms": 11.542,
+          "iterations": 2,
+          "rel_err": 0.0
+        },
+        "mpmath_full_hp50": {
+          "time_ms": 10.764
+        }
+      },
+      {
+        "case": "(3,4)",
+        "d": 3,
+        "m": 4,
+        "shape": [
+          45,
+          15
+        ],
+        "fb_theoretical_diag_ratio": 23.664,
+        "fb_isotropic_kappa_reduction": 1.951,
+        "kappa_monomial": 164.7457213028541,
+        "kappa_fb": 110.40099305098514,
+        "fb_clustered_kappa_reduction": 1.492,
+        "kappa_LS_fb": 111.26669405031589,
+        "float64_qr": {
+          "time_ms": 0.0928,
+          "rel_err": 2.878607147304861e-15
+        },
+        "v41_eft_dd_bjorck": {
+          "time_ms": 0.5742,
+          "iterations": 2,
+          "rel_err": 0.0,
+          "speedup_vs_mpmath_full": 56.57,
+          "speedup_vs_mpmath_ir": 32.84
+        },
+        "v41_mpmath_bjorck_hp50": {
+          "time_ms": 18.8537,
+          "iterations": 2,
+          "rel_err": 0.0
+        },
+        "mpmath_full_hp50": {
+          "time_ms": 32.4828
+        }
+      }
+    ]
+  },
+  "must_fix_4_exact_t_and_apolar_diagnostics": {
+    "passed": true,
+    "elapsed_ms": 841.256,
+    "exact_t_interpolated_certificates": [
+      {
+        "case": "(3,2)",
+        "eval_nodes": [
+          "1",
+          "2",
+          "3"
+        ],
+        "reconstructed_weights": [
+          "5/(24*t**4)",
+          "1/(24*t**4)",
+          "-1/(6*t**4)",
+          "-1/(6*t**4)",
+          "1/(24*t**4)",
+          "1/(24*t**4)"
+        ],
+        "certificate": {
+          "name": "(3,2)_exact_t_interpolated",
+          "d": 3,
+          "degree": 4,
+          "lower_bound": 6,
+          "upper_bound": 6,
+          "is_tight": true,
+          "pole_order": 4,
+          "residual_order": 2,
+          "neg_powers_cancelled": true,
+          "t0_exact_match": true,
+          "leading_residual": "12*x1*x2**3 + 6*x2**2*x3**2",
+          "verified": true
+        },
+        "elapsed_ms": 336.741
+      },
+      {
+        "case": "(4,2)",
+        "eval_nodes": [
+          "1",
+          "2",
+          "3"
+        ],
+        "reconstructed_weights": [
+          "1/(2*t**4)",
+          "1/(6*t**4)",
+          "1/(6*t**4)",
+          "1/(6*t**4)",
+          "1/(6*t**4)",
+          "1/(6*t**4)",
+          "-1/(3*t**4)",
+          "-1/(3*t**4)",
+          "-1/(3*t**4)",
+          "-1/(3*t**4)"
+        ],
+        "certificate": {
+          "name": "(4,2)_exact_t_interpolated",
+          "d": 4,
+          "degree": 4,
+          "lower_bound": 10,
+          "upper_bound": 10,
+          "is_tight": true,
+          "pole_order": 4,
+          "residual_order": 2,
+          "neg_powers_cancelled": true,
+          "t0_exact_match": true,
+          "leading_residual": "6*x1*x2**3 + x2**2*x3**2 + 4*x2**2*x3*x4 + x2**2*x4**2",
+          "verified": true
+        },
+        "elapsed_ms": 367.657
+      }
+    ],
+    "apolar_overdetermined_diagnostics": [
+      {
+        "d": 3,
+        "m": 2,
+        "degree": 4,
+        "n_monomials": 15,
+        "catalecticant_rank": 6,
+        "waring_param_count": 18,
+        "overdetermined_excess": -3,
+        "is_strictly_overdetermined": false,
+        "apolar_deg_m_dim": 0,
+        "apolar_deg_m1_dim": 7,
+        "secant_tangent_rank_bound": 15,
+        "secant_codim_lower_bound": 0,
+        "verdict": "(3,2) 非超定（方程数 15 <= 参数数 18，余量 -3），可通过低阶 O(t)/O(t^2) 符号边界秩认证与精确 t-插值构造证书。",
+        "elapsed_ms": 4.702
+      },
+      {
+        "d": 3,
+        "m": 3,
+        "degree": 6,
+        "n_monomials": 28,
+        "catalecticant_rank": 10,
+        "waring_param_count": 30,
+        "overdetermined_excess": -2,
+        "is_strictly_overdetermined": false,
+        "apolar_deg_m_dim": 0,
+        "apolar_deg_m1_dim": 9,
+        "secant_tangent_rank_bound": 28,
+        "secant_codim_lower_bound": 0,
+        "verdict": "(3,3) 非超定（方程数 28 <= 参数数 30，余量 -2），可通过低阶 O(t)/O(t^2) 符号边界秩认证与精确 t-插值构造证书。",
+        "elapsed_ms": 12.14
+      },
+      {
+        "d": 4,
+        "m": 2,
+        "degree": 4,
+        "n_monomials": 35,
+        "catalecticant_rank": 10,
+        "waring_param_count": 40,
+        "overdetermined_excess": -5,
+        "is_strictly_overdetermined": false,
+        "apolar_deg_m_dim": 0,
+        "apolar_deg_m1_dim": 16,
+        "secant_tangent_rank_bound": 35,
+        "secant_codim_lower_bound": 0,
+        "verdict": "(4,2) 非超定（方程数 35 <= 参数数 40，余量 -5），可通过低阶 O(t)/O(t^2) 符号边界秩认证与精确 t-插值构造证书。",
+        "elapsed_ms": 8.016
+      },
+      {
+        "d": 3,
+        "m": 4,
+        "degree": 8,
+        "n_monomials": 45,
+        "catalecticant_rank": 15,
+        "waring_param_count": 45,
+        "overdetermined_excess": 0,
+        "is_strictly_overdetermined": false,
+        "apolar_deg_m_dim": 0,
+        "apolar_deg_m1_dim": 11,
+        "secant_tangent_rank_bound": 45,
+        "secant_codim_lower_bound": 0,
+        "verdict": "(3,4) 非超定（方程数 45 <= 参数数 45，余量 +0），可通过低阶 O(t)/O(t^2) 符号边界秩认证与精确 t-插值构造证书。",
+        "elapsed_ms": 16.261
+      },
+      {
+        "d": 4,
+        "m": 3,
+        "degree": 6,
+        "n_monomials": 84,
+        "catalecticant_rank": 20,
+        "waring_param_count": 80,
+        "overdetermined_excess": 4,
+        "is_strictly_overdetermined": true,
+        "apolar_deg_m_dim": 0,
+        "apolar_deg_m1_dim": 25,
+        "secant_tangent_rank_bound": 80,
+        "secant_codim_lower_bound": 4,
+        "verdict": "(4,3) 严格超定（方程数 84 > 参数数 80，超定余量 +4，切空间余维 >= 4）。(Q_4^3)^perp 在 3 次维数为 0、4 次维数为 25，不能使用固定极点阶次 Jet 提升，必须先做 apolar 概形存在性与可平滑性检验。",
+        "elapsed_ms": 20.607
+      },
+      {
+        "d": 3,
+        "m": 5,
+        "degree": 10,
+        "n_monomials": 66,
+        "catalecticant_rank": 21,
+        "waring_param_count": 63,
+        "overdetermined_excess": 3,
+        "is_strictly_overdetermined": true,
+        "apolar_deg_m_dim": 0,
+        "apolar_deg_m1_dim": 13,
+        "secant_tangent_rank_bound": 63,
+        "secant_codim_lower_bound": 3,
+        "verdict": "(3,5) 严格超定（方程数 66 > 参数数 63，超定余量 +3，切空间余维 >= 3）。(Q_3^5)^perp 在 5 次维数为 0、6 次维数为 13，不能使用固定极点阶次 Jet 提升，必须先做 apolar 概形存在性与可平滑性检验。",
+        "elapsed_ms": 27.213
+      },
+      {
+        "d": 5,
+        "m": 3,
+        "degree": 6,
+        "n_monomials": 210,
+        "catalecticant_rank": 35,
+        "waring_param_count": 175,
+        "overdetermined_excess": 35,
+        "is_strictly_overdetermined": true,
+        "apolar_deg_m_dim": 0,
+        "apolar_deg_m1_dim": 55,
+        "secant_tangent_rank_bound": 175,
+        "secant_codim_lower_bound": 35,
+        "verdict": "(5,3) 严格超定（方程数 210 > 参数数 175，超定余量 +35，切空间余维 >= 35）。(Q_5^3)^perp 在 3 次维数为 0、4 次维数为 55，不能使用固定极点阶次 Jet 提升，必须先做 apolar 概形存在性与可平滑性检验。",
+        "elapsed_ms": 47.811
+      }
+    ]
+  }
+}
