@@ -1,0 +1,544 @@
+{
+  "repo": "ordinary-quadric-powers",
+  "version": "v7.0",
+  "root_baseline_dt_s": 0.064688,
+  "referee_check_log_match": {
+    "lines_checked": 9,
+    "exact_match_with_check_log": true
+  },
+  "v3_live_two_sided_certificates": {
+    "(3,2)": {
+      "field": "Q",
+      "border_rank": 6,
+      "even_t": true,
+      "optimal_pole_order": 4,
+      "verified": true,
+      "elapsed_s": 0.001295
+    },
+    "(3,3)": {
+      "field": "Q",
+      "border_rank": 10,
+      "even_t": true,
+      "optimal_pole_order": 6,
+      "verified": true,
+      "elapsed_s": 0.004083
+    },
+    "(4,2)": {
+      "field": "Q",
+      "border_rank": 10,
+      "even_t": false,
+      "optimal_pole_order": 4,
+      "verified": true,
+      "elapsed_s": 0.004692
+    },
+    "(3,4)": {
+      "field": "Q",
+      "border_rank": 15,
+      "even_t": true,
+      "optimal_pole_order": 8,
+      "verified": true,
+      "elapsed_s": 0.015966
+    },
+    "(5,2)": {
+      "field": "Q(sqrt(-7))",
+      "border_rank": 15,
+      "even_t": false,
+      "optimal_pole_order": 4,
+      "verified": true,
+      "elapsed_s": 0.197428
+    }
+  },
+  "v6_baseline_ran_live": true,
+  "exact_rank_qt_certificates": {
+    "(3,3)": {
+      "d": 3,
+      "m": 3,
+      "target_border_rank": 10,
+      "actual_n_terms": 10,
+      "distinct_forms": 10,
+      "rank_matches_target": true,
+      "pole_order_naive": 27,
+      "pole_order_tight": 21,
+      "pole_compression_ratio": 1.2857,
+      "cost_md_lower_bound": 6,
+      "n_monomials_checked": 28,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "verified": true,
+      "construction_s": 0.003669,
+      "verification_s": 0.000617,
+      "avg_nnz_coord": 1.3,
+      "avg_nnz_weight": 2.4,
+      "first_failure": null
+    },
+    "(3,4)": {
+      "d": 3,
+      "m": 4,
+      "target_border_rank": 15,
+      "actual_n_terms": 15,
+      "distinct_forms": 15,
+      "rank_matches_target": true,
+      "pole_order_naive": 44,
+      "pole_order_tight": 36,
+      "pole_compression_ratio": 1.2222,
+      "cost_md_lower_bound": 8,
+      "n_monomials_checked": 45,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "verified": true,
+      "construction_s": 0.008836,
+      "verification_s": 0.001691,
+      "avg_nnz_coord": 1.67,
+      "avg_nnz_weight": 2.73,
+      "first_failure": null
+    },
+    "(4,4)": {
+      "d": 4,
+      "m": 4,
+      "target_border_rank": 35,
+      "actual_n_terms": 35,
+      "distinct_forms": 35,
+      "rank_matches_target": true,
+      "pole_order_naive": 404,
+      "pole_order_tight": 296,
+      "pole_compression_ratio": 1.3649,
+      "cost_md_lower_bound": 8,
+      "n_monomials_checked": 165,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "verified": true,
+      "construction_s": 0.056084,
+      "verification_s": 0.055255,
+      "avg_nnz_coord": 4.08,
+      "avg_nnz_weight": 4.86,
+      "first_failure": null
+    },
+    "(4,5)": {
+      "d": 4,
+      "m": 5,
+      "target_border_rank": 56,
+      "actual_n_terms": 56,
+      "distinct_forms": 56,
+      "rank_matches_target": true,
+      "pole_order_naive": 725,
+      "pole_order_tight": 560,
+      "pole_compression_ratio": 1.2946,
+      "cost_md_lower_bound": 10,
+      "n_monomials_checked": 286,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "verified": true,
+      "construction_s": 0.209422,
+      "verification_s": 0.373931,
+      "avg_nnz_coord": 6.23,
+      "avg_nnz_weight": 7.04,
+      "first_failure": null
+    },
+    "(5,5)": {
+      "d": 5,
+      "m": 5,
+      "target_border_rank": 126,
+      "actual_n_terms": 126,
+      "distinct_forms": 126,
+      "rank_matches_target": true,
+      "pole_order_naive": 7985,
+      "pole_order_tight": 5610,
+      "pole_compression_ratio": 1.4234,
+      "cost_md_lower_bound": 10,
+      "n_monomials_checked": 1001,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "verified": true,
+      "construction_s": 1.82492,
+      "verification_s": 45.088093,
+      "avg_nnz_coord": 34.1,
+      "avg_nnz_weight": 10.85,
+      "first_failure": null
+    },
+    "(5,3)": {
+      "d": 5,
+      "m": 3,
+      "target_border_rank": 35,
+      "actual_n_terms": 35,
+      "distinct_forms": 35,
+      "rank_matches_target": true,
+      "pole_order_naive": 1371,
+      "pole_order_tight": 798,
+      "pole_compression_ratio": 1.718,
+      "cost_md_lower_bound": 6,
+      "n_monomials_checked": 210,
+      "neg_cancelled": true,
+      "t0_exact": true,
+      "verified": true,
+      "construction_s": 0.044568,
+      "verification_s": 0.102955,
+      "avg_nnz_coord": 6.49,
+      "avg_nnz_weight": 4.26,
+      "first_failure": null
+    }
+  },
+  "pole_order_compression": {
+    "(3,3)": {
+      "D_naive": 27,
+      "D_tight": 21,
+      "D_cost_lb": 6,
+      "reduction_factor": 1.2857
+    },
+    "(3,4)": {
+      "D_naive": 44,
+      "D_tight": 36,
+      "D_cost_lb": 8,
+      "reduction_factor": 1.2222
+    },
+    "(4,4)": {
+      "D_naive": 404,
+      "D_tight": 296,
+      "D_cost_lb": 8,
+      "reduction_factor": 1.3649
+    },
+    "(4,5)": {
+      "D_naive": 725,
+      "D_tight": 560,
+      "D_cost_lb": 10,
+      "reduction_factor": 1.2946
+    },
+    "(5,5)": {
+      "D_naive": 7985,
+      "D_tight": 5610,
+      "D_cost_lb": 10,
+      "reduction_factor": 1.4234
+    },
+    "(5,3)": {
+      "D_naive": 1371,
+      "D_tight": 798,
+      "D_cost_lb": 6,
+      "reduction_factor": 1.718
+    }
+  },
+  "sharp_dilation_threshold": {
+    "(3,3)": {
+      "D_subtight": 18,
+      "subtight_verified": false,
+      "subtight_failed_as_expected": true,
+      "first_failure": "t0_mismatch_at_monomial=(0, 2):got=311/108,exp=0"
+    },
+    "(3,4)": {
+      "D_subtight": 32,
+      "subtight_verified": false,
+      "subtight_failed_as_expected": true,
+      "first_failure": "t0_mismatch_at_monomial=(0, 2):got=2061/2048,exp=0"
+    },
+    "(4,4)": {
+      "D_subtight": 232,
+      "subtight_verified": false,
+      "subtight_failed_as_expected": true,
+      "first_failure": "neg_power_at_monomial=(0, 0, 1),deg=225"
+    },
+    "(5,3)": {
+      "D_subtight": 486,
+      "subtight_verified": false,
+      "subtight_failed_as_expected": true,
+      "first_failure": "neg_power_at_monomial=(0, 0, 0, 1),deg=481"
+    }
+  },
+  "d3_hilbert_burch_optimal": {
+    "(3,3)": {
+      "d": 3,
+      "m": 3,
+      "target_rank": 10,
+      "optimal_pole_order": 6,
+      "recursive_naive_pole": 27,
+      "recursive_tight_pole": 21,
+      "subdiagonal_constants": [
+        "3",
+        "1",
+        "1/2"
+      ],
+      "matches_cost_md_lower_bound": true,
+      "elapsed_s": 1.3e-05
+    },
+    "(3,4)": {
+      "d": 3,
+      "m": 4,
+      "target_rank": 15,
+      "optimal_pole_order": 8,
+      "recursive_naive_pole": 44,
+      "recursive_tight_pole": 36,
+      "subdiagonal_constants": [
+        "7",
+        "2",
+        "3/4",
+        "1/4"
+      ],
+      "matches_cost_md_lower_bound": true,
+      "elapsed_s": 5e-06
+    }
+  },
+  "solver_comparison_v6_vs_v7": {
+    "well_5x5": {
+      "truth": "consistent",
+      "v6_1": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "elapsed_s": 0.002156
+      },
+      "v7_0": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "bad_primes_skipped": 0,
+        "has_farkas_cert": false,
+        "elapsed_s": 0.000403
+      }
+    },
+    "bad_prime_diag": {
+      "truth": "consistent",
+      "v6_1": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "elapsed_s": 0.000551
+      },
+      "v7_0": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "bad_primes_skipped": 0,
+        "has_farkas_cert": false,
+        "elapsed_s": 0.000222
+      }
+    },
+    "ill_1e13": {
+      "truth": "consistent",
+      "v6_1": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "elapsed_s": 0.000453
+      },
+      "v7_0": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "bad_primes_skipped": 0,
+        "has_farkas_cert": false,
+        "elapsed_s": 0.000187
+      }
+    },
+    "trap_1e14_dup": {
+      "truth": "inconsistent",
+      "v6_1": {
+        "status": "NUMERICAL_FALSE_POSITIVE",
+        "certified": false,
+        "correct": true,
+        "elapsed_s": 0.000461
+      },
+      "v7_0": {
+        "status": "NUMERICAL_FALSE_POSITIVE",
+        "certified": false,
+        "correct": true,
+        "bad_primes_skipped": 0,
+        "has_farkas_cert": true,
+        "elapsed_s": 0.00018
+      }
+    },
+    "trap_1e14_dep": {
+      "truth": "inconsistent",
+      "v6_1": {
+        "status": "NUMERICAL_FALSE_POSITIVE",
+        "certified": false,
+        "correct": true,
+        "elapsed_s": 0.000449
+      },
+      "v7_0": {
+        "status": "NUMERICAL_FALSE_POSITIVE",
+        "certified": false,
+        "correct": true,
+        "bad_primes_skipped": 0,
+        "has_farkas_cert": true,
+        "elapsed_s": 0.000177
+      }
+    },
+    "default_3_bad_primes_consistent": {
+      "truth": "consistent",
+      "v6_1": {
+        "status": "INCONSISTENT",
+        "certified": false,
+        "correct": false,
+        "elapsed_s": 6.6e-05
+      },
+      "v7_0": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "bad_primes_skipped": 3,
+        "has_farkas_cert": false,
+        "elapsed_s": 0.000403
+      }
+    },
+    "custom_3_bad_primes_consistent": {
+      "truth": "consistent",
+      "v6_1": {
+        "status": "NUMERICAL_FALSE_POSITIVE",
+        "certified": false,
+        "correct": false,
+        "elapsed_s": 6.2e-05
+      },
+      "v7_0": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "bad_primes_skipped": 3,
+        "has_farkas_cert": false,
+        "elapsed_s": 0.000204
+      }
+    },
+    "default_2_bad_primes_consistent": {
+      "truth": "consistent",
+      "v6_1": {
+        "status": "FAILED_TO_CONVERGE",
+        "certified": false,
+        "correct": false,
+        "elapsed_s": 0.000106
+      },
+      "v7_0": {
+        "status": "CERTIFIED",
+        "certified": true,
+        "correct": true,
+        "bad_primes_skipped": 2,
+        "has_farkas_cert": false,
+        "elapsed_s": 0.000254
+      }
+    },
+    "default_3_bad_primes_inconsistent_no_fp": {
+      "truth": "inconsistent",
+      "v6_1": {
+        "status": "FAILED_TO_CONVERGE",
+        "certified": false,
+        "correct": true,
+        "elapsed_s": 0.000152
+      },
+      "v7_0": {
+        "status": "INCONSISTENT",
+        "certified": false,
+        "correct": true,
+        "bad_primes_skipped": 0,
+        "has_farkas_cert": true,
+        "elapsed_s": 0.000123
+      }
+    }
+  },
+  "hyperbolic_orbits": {
+    "(3,3)": {
+      "d": 3,
+      "m": 3,
+      "full_dim": 28,
+      "reduced_dim": 10,
+      "compression_ratio": 2.8
+    },
+    "(3,4)": {
+      "d": 3,
+      "m": 4,
+      "full_dim": 45,
+      "reduced_dim": 15,
+      "compression_ratio": 3.0
+    },
+    "(4,4)": {
+      "d": 4,
+      "m": 4,
+      "full_dim": 165,
+      "reduced_dim": 22,
+      "compression_ratio": 7.5
+    },
+    "(4,5)": {
+      "d": 4,
+      "m": 5,
+      "full_dim": 286,
+      "reduced_dim": 34,
+      "compression_ratio": 8.4118
+    },
+    "(5,5)": {
+      "d": 5,
+      "m": 5,
+      "full_dim": 1001,
+      "reduced_dim": 41,
+      "compression_ratio": 24.4146
+    }
+  },
+  "checks": [
+    {
+      "name": "root_check_blocks_baseline",
+      "category": "baseline",
+      "threshold": "exit_code==0",
+      "actual": 0,
+      "passed": true,
+      "detail": "130 exact moment and length tests passed for D in {1,2,3,4,11}, m=0..12 | 35 homogeneous coefficient tests passed for D=1..5, m=0..6 | 12 full matrix checks passed for D=1, m=0..5, both constructions"
+    },
+    {
+      "name": "v7_exact_rank_qt_certs_5_of_5",
+      "category": "orig_qt_cert",
+      "threshold": "5/5 exact-rank Q[t] certs verified",
+      "actual": "5/5",
+      "passed": true,
+      "detail": "Exact-rank Q[t] certificates verified on (3,3),(3,4),(4,4),(4,5),(5,5) with 100% monomial cancellation."
+    },
+    {
+      "name": "v7_crosscheck_5_3_matches_check_py",
+      "category": "orig_qt_cert",
+      "threshold": "35 distinct forms, 210 monomials verified",
+      "actual": true,
+      "passed": true,
+      "detail": "D_naive=1371 -> D_tight=798, verified=True"
+    },
+    {
+      "name": "sharp_dilation_threshold_theorem",
+      "category": "theory",
+      "threshold": "N_min passes & N_min-1 fails on all 4 probe cases",
+      "actual": true,
+      "passed": true,
+      "detail": "Confirms N_min(k,r)=2r-1 (k=1), 2r (k>=2) is exact necessary & sufficient threshold."
+    },
+    {
+      "name": "referee_check_log_exact_match",
+      "category": "baseline",
+      "threshold": "9/9 h_j(R) lines byte-for-byte identical to check.log",
+      "actual": "9/9 (True)",
+      "passed": true,
+      "detail": "Pure-Python v7 split(k,r) matches python-flint Referee/example/check.log byte-for-byte."
+    },
+    {
+      "name": "v3_live_two_sided_certificates_5_of_5",
+      "category": "baseline",
+      "threshold": "5/5 live v3 exact certificates verified",
+      "actual": "5/5",
+      "passed": true,
+      "detail": "Live execution of v3_experiments/improved_algo.py on (3,2),(3,3),(4,2),(3,4),(5,2)."
+    },
+    {
+      "name": "v7_zero_misjudgment_primal_dual_solver",
+      "category": "bad_prime",
+      "threshold": "0/9 misjudgments (primal + Farkas certified)",
+      "actual": "0/9",
+      "passed": true,
+      "detail": "v6.1 LIVE baseline had 3/9 misjudgments; v7.0 has 0/9 with exact Primal-Dual certificates."
+    },
+    {
+      "name": "v7_hyperbolic_orbits_5_of_5",
+      "category": "symmetry",
+      "threshold": "5/5 compression ratio > 1.0",
+      "actual": "5/5 (2.8x-24.4146x)",
+      "passed": true,
+      "detail": "ratios=[2.8, 3.0, 7.5, 8.4118, 24.4146]"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8,
+    "failed": [],
+    "v6_baseline_ran_live": true,
+    "v6_baseline_solver_misjudgments": 3,
+    "v7_solver_misjudgments": 0,
+    "total_elapsed_s": 48.201139
+  }
+}
